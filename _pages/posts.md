@@ -25,7 +25,7 @@ permalink: /writing/
 
   <div class="blog-list" data-section="01">
   <div class="blog-entry" data-type="blog">
-    <a href="https://x.com/lily_gpupoor/status/2126722820025839958" class="blog-title" target="_blank">Claude Code vs Antigravity: Which Agent Swarm Gets the Best Black Friday Deals?</a>
+    <a href="https://x.com/lily_gpupoor/status/2126722820025839958" class="blog-title" target="_blank">ShoppingBench with Agent Swarm: Claude Code vs Antigravity</a>
     <span class="blog-date">11.28.26</span>
   </div>
 
