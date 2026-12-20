@@ -49,8 +49,19 @@ author_profile: true
 </div>
 </div><!-- /.intro-section -->
 
-
-
+<h2 class="status-quo-heading" id="sota">SOTA TV</h2>
+<div class="sota-grid">
+{% for episode in site.data.sota %}
+  <div class="sota-episode">
+    <a class="sota-post" href="https://x.com/lily_gpupoor/status/{{ episode.post }}" target="_blank" rel="noopener">
+      <img src="/assets/img/sota/{{ episode.youtube }}.jpg" width="640" height="360" alt="" />
+      <span class="sota-guest"><span class="sota-number">0{{ forloop.index }}</span> {{ episode.guest }} <span class="sota-affiliation">·&nbsp;{{ episode.affiliation }}</span></span>
+      <span class="sota-views">{{ episode.views }} views on X</span>
+    </a>
+    <a class="sota-video" href="https://www.youtube.com/watch?v={{ episode.youtube }}" target="_blank" rel="noopener" aria-label="Full episode with {{ episode.guest }} on YouTube">YouTube</a>
+  </div>
+{% endfor %}
+</div>
 
 <h2 class="status-quo-heading">AI Research</h2>
 
@@ -156,7 +167,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 <style>
-/* same, reduced gap under both section headings (AI Research / Advisory Boards) */
+.sota-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0 0 1.5rem; }
+.sota-episode { --number-width: 1rem; font-size: .73rem; line-height: 1.45; }
+.sota-grid a { border: 0; text-decoration: none; }
+.sota-post img { display: block; width: 100%; height: auto; border-radius: 5px; margin-bottom: 8px; }
+.sota-guest { display: block; position: relative; padding-left: var(--number-width); color: #043976; font-size: .84rem; font-weight: 700; }
+.sota-number { position: absolute; left: 0; line-height: 1.218rem; color: #747e8b; font-size: .7rem; font-weight: 500; }
+.sota-affiliation { color: #555e6a; font-size: .7rem; font-weight: 400; }
+.sota-views { margin-left: var(--number-width); white-space: nowrap; }
+.sota-grid .sota-views, .sota-grid .sota-video { color: #043976; text-decoration: underline; }
+.sota-grid .sota-video { margin-left: .4em; }
+.sota-post:hover .sota-guest { text-decoration: underline; }
+@media (max-width: 900px) {
+  .sota-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+}
+@media (max-width: 500px) {
+  .sota-grid .sota-video { display: block; margin-left: var(--number-width); }
+}
 .status-quo-heading { margin-bottom: 0.6rem; }
 .research-section { align-items: stretch; text-align: left; padding-left: calc(220px + 1.5rem); }
 @media (max-width: 767px) { .research-section { padding-left: 0; } }
